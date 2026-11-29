@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Drill: practice the new SAT Question Bank questions</title>
+<meta name="description" content="Practice the newest official SAT Reading and Writing questions with instant grading, explanations, highlighting and a skill dashboard.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16161a;--mute:#5f5f68;--line:#e3e1da;--accent:#4a56d8;--hl:#ffe680}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1b1b1f;--ink:#f1f0ec;--mute:#a2a2ab;--line:#2c2c33;--accent:#8f99ff;--hl:#7a6514}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:980px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font-family:Georgia,serif;font-size:21px}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;margin-left:18px}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(36px,5vw,54px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:19px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:12px;border:0;cursor:pointer;font-size:16px}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.bm{cursor:grab;position:relative}
+.bm::after{content:"Drag me to your bookmarks bar";position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:500;color:var(--mute)}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 20px 50px -30px rgba(0,0,0,.35);font-size:13.5px}
+.mock .bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;color:var(--mute);font-size:12px}
+.pill{border-radius:6px;padding:1px 8px;font-weight:600;font-size:11px;background:#f7dfe7;color:#8c1d40}
+.mock .p{font-family:Georgia,serif;line-height:1.6;margin-bottom:12px}
+.mock mark{background:var(--hl);color:inherit;border-radius:2px}
+.ch{border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin-bottom:7px;display:flex;gap:9px}
+.ch b{width:20px;height:20px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none}
+.ch.ok{background:#e3f4ea;border-color:#1a7f4b;color:#16161a}.ch.no{background:#fbe6e4;border-color:#b3261e;color:#16161a}
+.verdict{color:#1a7f4b;font-weight:600;font-size:13px}
+section{padding:46px 0;border-top:1px solid var(--line)}
+h2{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--mute);font-size:15px}
+.step a{color:var(--accent)}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.feat div{padding:4px 0}.feat h3{margin:0 0 4px;font-size:16px}.feat p{margin:0;color:var(--mute);font-size:15px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--mute);margin:10px 0 0;font-size:15px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+footer{padding:34px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.manual{display:none;margin-top:14px}
+.manual textarea{width:100%;height:90px;font:12px ui-monospace,Menlo,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<div class="w">
+  <nav><span class="logo">SAT Drill</span><span><a href="#how">How it works</a><a href="#faq">FAQ</a></span></nav>
+
+  <div class="hero">
+    <div>
+      <h1>Drill the newest official SAT questions, graded instantly.</h1>
+      <p class="lead">College Board added 185 Reading and Writing questions to its Question Bank on November 23, 2026. SAT Drill turns them into a focused practice session: real passages, instant right or wrong, the official explanation, and a dashboard that shows which skills are costing you points.</p>
+      <div class="cta">
+        <a class="btn bm" id="bm" href="#" title="Drag me to your bookmarks bar">SAT Drill</a>
+        <a class="btn alt" href="https://satsuiteeducatorquestionbank.collegeboard.org/digital/search" target="_blank" rel="noopener">Open the Question Bank</a>
+      </div>
+      <p style="margin-top:46px;font-size:14px;color:var(--mute)">Bookmarks bar hidden? Press Ctrl+Shift+B (Cmd+Shift+B on Mac). <a href="#" id="showManual" style="color:var(--accent)">Can't drag?</a></p>
+      <div class="manual" id="manual"><p style="font-size:14px;color:var(--mute);margin:0 0 8px">Create a new bookmark, name it SAT Drill, and paste this as its URL:</p><textarea id="bmtext" readonly></textarea></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><span class="pill">Hard</span><span>Command of Evidence</span><span style="margin-left:auto">0:58</span></div>
+      <div class="p">A researcher claims that coastal marsh grasses <mark>recover faster after storms</mark> when crab populations are kept in check. Which finding would most directly support this claim?</div>
+      <div class="ch"><b>A</b>Marshes with more crabs had taller grass before storms.</div>
+      <div class="ch ok"><b>B</b>Plots with crab exclusion cages regrew grass twice as fast.</div>
+      <div class="ch no"><b>C</b>Crab numbers rose in the months after each storm.</div>
+      <div class="verdict">Correct (0:58). Explanation shown below each question.</div>
+      <p style="font-size:11px;color:var(--mute);margin:10px 0 0">Sample item written for this page. The drill shows real College Board questions.</p>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>Set up in under a minute</h2>
+    <div class="steps">
+      <div class="step"><h3>Save the button</h3><p>Drag the black SAT Drill button above onto your bookmarks bar. You only do this once.</p></div>
+      <div class="step"><h3>Open the Question Bank</h3><p>Go to College Board's <a href="https://satsuiteeducatorquestionbank.collegeboard.org/digital/search" target="_blank" rel="noopener">SAT Suite Educator Question Bank</a>. No login needed.</p></div>
+      <div class="step"><h3>Click SAT Drill</h3><p>Create an account, pick a set, and start. Your progress and highlights are saved to your account.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="feat">
+      <div><h3>The November 23 drop, ready to go</h3><p>Defaults to the 95 new medium and hard Reading and Writing questions. Switch to all new questions or the full bank anytime.</p></div>
+      <div><h3>Instant grading with explanations</h3><p>Submit and see right or wrong, the correct choice, and College Board's own rationale for every option.</p></div>
+      <div><h3>Highlighting and cross-outs</h3><p>Highlight passage text by selecting it. Right-click a choice to cross it out, the same way you would on test day.</p></div>
+      <div><h3>Hardest first</h3><p>Questions sort by College Board's score band, so the band 7 items that decide a 750+ come first.</p></div>
+      <div><h3>Skill dashboard</h3><p>Accuracy and average time for every skill, your record on hard questions, and a list of misses to redo.</p></div>
+      <div><h3>Accounts</h3><p>Everyone on a computer gets their own account with separate progress, marked questions and highlights.</p></div>
+      <div><h3>Keyboard shortcuts</h3><p>A to D to pick, Enter to submit and continue, left and right arrows to move between questions.</p></div>
+      <div><h3>Timer on every question</h3><p>See how your pace compares with the roughly 71 seconds per question you get on the real test.</p></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Why does it run on College Board's site instead of this one?</summary><p>The questions belong to College Board, so SAT Drill doesn't copy or host them. When you click the button on their Question Bank page, it loads each question straight from College Board, the same way their own page does, and gives you a better practice screen on top.</p></details>
+    <details><summary>Where is my account saved?</summary><p>In your browser, on the device you made it on. Use the same browser each time and your progress is there. A different computer or browser starts fresh.</p></details>
+    <details><summary>I forgot my password.</summary><p>Accounts are stored only in your browser, so there is no reset email. Create a new account; you can delete the old one from its dashboard if you remember the password later.</p></details>
+    <details><summary>Does it work on a phone or iPad?</summary><p>It's built for desktop Chrome, Edge, Firefox and Safari. Mobile browsers make bookmark buttons awkward to run.</p></details>
+    <details><summary>Is this affiliated with College Board?</summary><p>No. SAT is a trademark of College Board, which does not sponsor or endorse this project.</p></details>
+  </section>
+
+  <footer>SAT Drill is an independent study tool and is not affiliated with College Board. Questions and explanations are loaded from College Board's SAT Suite Educator Question Bank.</footer>
+</div>
+<script>
+(function(){
+  var src = location.href.replace(/[#?].*$/, "").replace(/index\.html$/, "").replace(/\/?$/, "/") + "drill.js";
+  var code = "javascript:(function(){var s=document.createElement('script');s.src='" + src + "?v='+Date.now();s.onerror=function(){alert('SAT Drill could not load. Check your connection.')};document.body.appendChild(s)})();";
+  var a = document.getElementById("bm");
+  a.href = code;
+  a.addEventListener("click", function (e) { e.preventDefault(); alert("Drag this button to your bookmarks bar, then click it while you're on the College Board Question Bank page."); });
+  document.getElementById("bmtext").value = code;
+  document.getElementById("showManual").addEventListener("click", function (e) { e.preventDefault(); document.getElementById("manual").style.display = "block"; });
+})();
+</script>
+</body>
+</html>
