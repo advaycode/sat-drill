@@ -146,8 +146,10 @@
       if (!cur || (p.indexOf(cur) < 0 && !cur._k)) { cur = p.filter(function (q) { return $("n23t").value || st(q) === "un"; })[0] || null; pick = null; t0 = 0; }
       if (!cur) { $("n23m").innerHTML = '<div class="empty">Nothing left in this filter. Change the filters or check the Dashboard.</div>'; $("n23r").textContent = ""; $("n23go").disabled = true; return; }
       var q = cur, id = q.questionId, done = S.log[id];
+      var open = !!(done && done.open), locked = !!(done && !open);
+      var wr = done ? (done.wr || (done.ok ? [] : [done.pick])) : [];
       $("n23r").textContent = (p.indexOf(q) + 1) + " of " + p.length + " in this filter, " + p.filter(function (x) { return st(x) === "un"; }).length + " unanswered";
-      $("n23go").textContent = done ? "Next question" : "Submit answer"; $("n23go").disabled = !done && !pick; $("n23k").style.display = done ? "none" : "";
+      $("n23go").textContent = locked ? "Next question" : "Submit answer"; $("n23go").disabled = !locked && !pick; $("n23k").style.display = locked ? "none" : "";
       $("n23m").innerHTML = '<div class="empty">Loading ' + id + "...</div>";
       var d; try { d = await get(q); } catch (e) { $("n23m").innerHTML = '<div class="empty">Could not load ' + id + '. <button class="g" id="n23retry">Try again</button></div>'; $("n23retry").onclick = render; return; }
       if (cur !== q || view !== "practice") return;
@@ -156,12 +158,18 @@
       h += '<div class="split"><div class="card pass">' + (hl ? hl.p : d.stimulus || "") + '</div><div class="card"><div class="stem">' + (hl && hl.s ? hl.s : d.stem || "") + '</div><div class="hint"><span class="sws">' + [["y", "Yellow"], ["b", "Blue"], ["p", "Pink"]].map(function (c) { return '<button class="sw-c' + (hc === c[0] ? " on" : "") + '" data-c="' + c[0] + '" title="' + c[1] + ' highlighter" aria-label="' + c[1] + ' highlighter"></button>'; }).join("") + '</span>Select text to highlight it. Click a highlight to remove it, or click it with another color picked to recolor it. Right-click a choice to cross it out. <button class="g" id="n23hc" style="font-size:12px;padding:1px 8px;margin-left:6px">Clear highlights</button></div>';
       if (d.type === "mcq" && d.answerOptions) {
         d.answerOptions.forEach(function (o, i) {
-          var c = "ch"; if (done) { if (L[i] === ans) c += " ok"; else if (L[i] === done.pick) c += " no"; } else if (pick === L[i]) c += " sel";
-          if (elim[L[i]] && !done) c += " x";
-          h += '<button class="' + c + '" data-l="' + L[i] + '"' + (done ? " disabled" : "") + '><span class="l">' + L[i] + '</span><span class="c">' + o.content + "</span></button>";
+          var c = "ch", off = locked || wr.indexOf(L[i]) >= 0;
+          if (locked && L[i] === ans) c += " ok"; else if (wr.indexOf(L[i]) >= 0) c += " no"; else if (!locked && pick === L[i]) c += " sel";
+          if (elim[L[i]] && !locked && !off) c += " x";
+          h += '<button class="' + c + '" data-l="' + L[i] + '"' + (off ? " disabled" : "") + '><span class="l">' + L[i] + '</span><span class="c">' + o.content + "</span></button>";
         });
       }
-      if (done) h += '<div class="vd ' + (done.ok ? "ok" : "no") + '">' + (done.ok ? "Correct" : "Incorrect. You chose " + done.pick + ", the answer is " + ans) + " (" + fmt(done.ms) + ')</div><div class="rat">' + (d.rationale || "") + "</div>";
+      if (open && !wr.length) h += '<div class="hint" style="margin-top:12px">Retrying. Your first try still counts in your stats.</div>';
+      if (open && wr.length) h += '<div class="vd no">' + (wr.length > 1 ? "Still not it. " : "Incorrect. ") + 'Pick another answer and submit, or <button class="g" id="n23show">Show answer</button></div>';
+      if (locked) {
+        var vt = done.solved ? (wr.length ? "Correct on try " + (wr.length + 1) : "Correct") : done.rev ? "The answer is " + ans + (wr.length ? ". You chose " + wr.join(", then ") : "") : done.ok && !done.redo ? "Correct (" + fmt(done.ms) + ")" : done.ok ? "Correct" : "Incorrect. You chose " + done.pick + ", the answer is " + ans;
+        h += '<div class="vd ' + (done.solved || (done.ok && !done.rev) ? "ok" : "no") + '">' + vt + ' <button class="g" id="n23again" style="margin-left:8px">Try again</button></div><div class="rat">' + (d.rationale || "") + "</div>";
+      }
       h += "</div></div>";
       $("n23m").innerHTML = h;
       $("n23body").scrollTop = 0;
@@ -173,15 +181,20 @@
         c.addEventListener("click", function (e) { var m = e.target.closest("mark.n23h"); if (m && window.getSelection().isCollapsed) { var mc = m.classList.contains("hb") ? "b" : m.classList.contains("hp") ? "p" : "y"; if (mc === hc) unwrap(m); else m.className = "n23h h" + hc; qhl(id); } });
       });
       root.querySelectorAll(".ch").forEach(function (b) {
-        b.onclick = function () { if (done) return; pick = b.dataset.l; b.classList.remove("x"); if (S.elim[id]) delete S.elim[id][pick]; root.querySelectorAll(".ch").forEach(function (x) { x.classList.toggle("sel", x === b); }); $("n23go").disabled = false; };
-        b.oncontextmenu = function (e) { e.preventDefault(); if (done) return; var l = b.dataset.l; S.elim[id] = S.elim[id] || {}; if (S.elim[id][l]) delete S.elim[id][l]; else { S.elim[id][l] = 1; if (pick === l) { pick = null; b.classList.remove("sel"); $("n23go").disabled = true; } } b.classList.toggle("x", !!S.elim[id][l]); save(); };
+        b.onclick = function () { if (locked || b.disabled) return; pick = b.dataset.l; b.classList.remove("x"); if (S.elim[id]) delete S.elim[id][pick]; root.querySelectorAll(".ch").forEach(function (x) { x.classList.toggle("sel", x === b); }); $("n23go").disabled = false; };
+        b.oncontextmenu = function (e) { e.preventDefault(); if (locked || b.disabled) return; var l = b.dataset.l; S.elim[id] = S.elim[id] || {}; if (S.elim[id][l]) delete S.elim[id][l]; else { S.elim[id][l] = 1; if (pick === l) { pick = null; b.classList.remove("sel"); $("n23go").disabled = true; } } b.classList.toggle("x", !!S.elim[id][l]); save(); };
       });
       $("n23go").onclick = function () {
-        if (S.log[id]) { next(1); return; }
+        if (locked) { next(1); return; }
         if (!pick) return;
-        S.log[id] = { pick: pick, ok: pick === ans, ms: Date.now() - t0, at: Date.now() }; q._k = 1; save(); render();
+        if (!done) S.log[id] = { pick: pick, ok: pick === ans, ms: Date.now() - t0, at: Date.now(), wr: pick === ans ? [] : [pick], open: pick !== ans };
+        else if (pick === ans) { done.solved = true; done.open = false; }
+        else done.wr = wr.concat([pick]);
+        pick = null; q._k = 1; save(); render();
       };
-      if (!done) { if (!t0) t0 = Date.now(); var el = $("n23tm"); tick = setInterval(function () { el.textContent = fmt(Date.now() - t0); }, 500); }
+      if ($("n23show")) $("n23show").onclick = function () { done.rev = true; done.open = false; done.wr = wr; pick = null; save(); render(); };
+      if ($("n23again")) $("n23again").onclick = function () { done.wr = []; done.rev = false; done.solved = false; done.open = true; done.redo = (done.redo || 0) + 1; if (S.elim[id]) delete S.elim[id]; pick = null; t0 = 0; q._k = 1; save(); render(); };
+      if (!locked) { if (!t0) t0 = Date.now(); var el = $("n23tm"); tick = setInterval(function () { el.textContent = fmt(Date.now() - t0); }, 500); }
       else $("n23tm").textContent = fmt(done.ms);
       var nx = p[p.indexOf(q) + 1]; if (nx) get(nx).catch(function () {});
     }
